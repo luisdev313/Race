@@ -19,7 +19,7 @@ namespace Assets.ScadaUltimate.Scripts.World
 
         private void Start()
         {
-            GameObject.Find("Graphics").GetComponent<Volume>().sharedProfile.TryGet<VolumetricClouds>(out clouds);
+        
             seasonsEffect = this.gameObject.GetComponent<SeasonsEffect>();
             Seasons = this.gameObject.GetComponent<Seasons>();
             TimeAndDate = this.gameObject.GetComponent<Time___Date>();
@@ -27,6 +27,7 @@ namespace Assets.ScadaUltimate.Scripts.World
 
         private void Update()
         {
+            GameObject.FindObjectOfType<Volume>().sharedProfile.TryGet<VolumetricClouds>(out clouds);
             SeasonManager();
         }
 

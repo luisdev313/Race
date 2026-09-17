@@ -33,18 +33,18 @@ namespace Assets.ScadaUltimate.Editor.World
         }
         private void Create()
         {
-          var Camera= (UnityEngine.GameObject)Instantiate(AssetDatabase.LoadAssetAtPath<Object>("Assets/ScadaUltimate/Prefab/Camera.Prefab"));
+          var Camera= (UnityEngine.GameObject)Instantiate(AssetDatabase.LoadAssetAtPath<Object>("Assets/Addons/ScadaUltimate/Prefab/Camera.Prefab"));
             Camera.name = "Camera";
-            var Graphics = (GameObject)Instantiate(AssetDatabase.LoadAssetAtPath<Object>("Assets/ScadaUltimate/Prefab/Graphics.Prefab"));
+            var Graphics = (GameObject)Instantiate(AssetDatabase.LoadAssetAtPath<Object>("Assets/Addons/ScadaUltimate/Prefab/Graphics.Prefab"));
             Graphics.name = "Graphics";
-            var SunLight = (GameObject)Instantiate(AssetDatabase.LoadAssetAtPath<Object>("Assets/ScadaUltimate/Prefab/Sun Light.Prefab"));
+            var SunLight = (GameObject)Instantiate(AssetDatabase.LoadAssetAtPath<Object>("Assets/Addons/ScadaUltimate/Prefab/Sun Light.Prefab"));
             SunLight.name = "Sun Light";
         }
         private void ModeDev()
         {
-            var Camera = (GameObject)Instantiate(AssetDatabase.LoadAssetAtPath<Object>("Assets/ScadaUltimate/Prefab/Camera.Prefab"));
+            var Camera = (GameObject)Instantiate(AssetDatabase.LoadAssetAtPath<Object>("Assets/Addons/ScadaUltimate/Prefab/Camera.Prefab"));
             Camera.name = "Camera";
-            var Graphics = (GameObject)Instantiate(AssetDatabase.LoadAssetAtPath<Object>("Assets/ScadaUltimate/Prefab/Dev.Prefab"));
+            var Graphics = (GameObject)Instantiate(AssetDatabase.LoadAssetAtPath<Object>("Assets/Addons/ScadaUltimate/Prefab/Dev.Prefab"));
             Graphics.name = "Mode Dev";
         }
         void Dergin()

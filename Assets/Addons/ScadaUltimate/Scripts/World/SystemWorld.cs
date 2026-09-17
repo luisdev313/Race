@@ -1,138 +1,129 @@
-﻿ 
-using UnityEngine;
+﻿using UnityEngine;
+
 namespace Assets.ScadaUltimate.Scripts.World
 {
-    [RequireComponent (typeof(Time___Date))]
-    public class SystemWorld:MonoBehaviour
+    [RequireComponent(typeof(Time___Date))]
+    public class SystemWorld : MonoBehaviour
     {
         public Time___Date System;
         public ObjectRespwanOnWorld worldRespwan;
         GameObject Light;
-        bool Respwan;
+        public bool Respwan;
+
+        float tickTimer;
+
         private void Start()
         {
-            System = GameObject.FindObjectOfType <Time___Date>();
-            worldRespwan = GameObject.FindObjectOfType<ObjectRespwanOnWorld>();
-            var Graphics = Instantiate(worldRespwan.Graphics) as GameObject;
-            Graphics.name = worldRespwan.Graphics.name;
+            System = GetComponent<Time___Date>();
+            worldRespwan = Object.FindFirstObjectByType<ObjectRespwanOnWorld>();
+
+            if (worldRespwan == null)
+            {
+                Debug.LogError("SystemWorld: no ObjectRespwanOnWorld found in the scene.");
+                enabled = false;
+                return;
+            }
+
+            var graphics = Instantiate(worldRespwan.Graphics);
+            graphics.name = worldRespwan.Graphics.name;
         }
+
         private void Update()
         {
             _System();
             World();
             Rotation();
         }
+
         void _System()
         {
-            if (System.Second == 60 || System.Second > 60)
+            // advance one in-game second per real second, not per rendered frame
+            tickTimer += Time.deltaTime;
+            if (tickTimer < 1f) return;
+            tickTimer -= 1f;
+
+            System.Second += 1;
+            if (System.Second < 60) return;
+            System.Second = 0;
+            System.Minute += 1;
+
+            if (System.Minute < 60) return;
+            System.Minute = 0;
+            System.Hour += 1;
+
+            if (System.Hour < 24) return;
+            System.Hour = 0;
+            System.Day += 1;
+
+            if (System.Day < 31) return;
+            System.Day = 1;
+            System.Month += 1;
+
+            if (System.Month < 12) return;
+            System.Month = 0;
+            System.Year += 1;
+
+            if (System.Year >= 3000)
+                Application.Quit();
+        }
+
+        void World()
+        {
+            var sceneObjects = Object.FindObjectsByType<GameObject>(FindObjectsSortMode.None);
+
+            bool outOfBounds = false;
+            foreach (var source in sceneObjects)
             {
-                if (System.Minute == 60 || System.Minute > 60)
+                if (source.transform.position.y > 99999)
                 {
-                    if (System.Hour == 24 || System.Second > 24)
-                    {
-                        if (System.Day == 31 || System.Second > 31)
-                        {
-                            if (System.Month == 12 || System.Month > 12)
-                            {
-                                if (System.Year == 3000 || System.Second > 3000)
-                                {
-                                    Application.Quit();
-                                }
-                                else
-                                {
-                                    System.Month = 0;
-                                    System.Year += 1;
-                                }
-                            }
-                            else
-                            {
-                                System.Day = 1;
-                                System.Month += 1;
-                            }
-                        }
-                        else
-                        {
-                            System.Hour = 0;
-                            System.Day += 1;
-                        }
-                    }
-                    else
-                    {
-                        System.Minute = 0;
-                        System.Hour += 1;
-                    }
+                    outOfBounds = true;
+                    break;
                 }
-                else
+            }
+
+            if (outOfBounds)
+            {
+                if (!Respwan)
                 {
-                    System.Second = 0;
-                    System.Minute += 1;
+                    var obj = Instantiate(worldRespwan.LightOutFormPlanet);
+                    obj.name = worldRespwan.LightOutFormPlanet.name;
+                    Light = (GameObject)obj;
+                    Respwan = true;
+                }
+                return;
+            }
+
+            // day/night swap now runs once per frame, not once per scene object
+            if (System.Hour > 18)
+            {
+                if (Respwan)
+                {
+                    Destroy(Light);
+                    var obj = Instantiate(worldRespwan.Moon);
+                    obj.name = worldRespwan.Moon.name;
+                    Light = (GameObject)obj;
+                    Respwan = false;
                 }
             }
             else
             {
-                System.Second += 1;
-            }
-        }
-        void World()
-        {
- 
-            var SourceItem = GameObject.FindObjectsOfType<GameObject>();
-            foreach(var Source  in SourceItem)
-            {
-                if (Source.transform.position.y > 99999)
+                if (!Respwan)
                 {
-                    if (Respwan == false)
-                    {
-                        var obj = Instantiate(worldRespwan.LightOutFormPlanet) as GameObject;
-                        obj.name = worldRespwan.LightOutFormPlanet.name;
-                        Light = obj;
-                        Respwan = true;
-                    }
-                }
-                else
-                {
-                    if (System.Hour > 18)
-                    {
-                        if (Respwan == true)
-                        {
-                            Destroy(Light);
-                            var obj = Instantiate(worldRespwan.Moon) as GameObject;
-                            obj.name = worldRespwan.Moon.name;
-                            Light = obj;
-                            Respwan = false;
-                        }
-                    }
-                    else
-                    {
-                        if (Respwan == false)
-                        {
-                            Destroy(Light);
-                            var obj = Instantiate(worldRespwan.Sun) as GameObject;
-                            obj.name = worldRespwan.Sun.name;
-                            Light = obj;
-                            Respwan = true;
-                        }
-                        else
-                        {
-                            if (Respwan == true)
-                            {
-                                Destroy(Light);
-                                Respwan = false;
-                            }
-                        }
-                    }
+                    Destroy(Light);
+                    var obj = Instantiate(worldRespwan.Sun);
+                    obj.name = worldRespwan.Sun.name;
+                    Light = obj as GameObject;
+                    Respwan = true;
                 }
             }
-          
-       
-           
         }
+
         void Rotation()
         {
-            if(Light != null)
+            if (Light != null)
             {
-                var op = System.Hour * 360 / 24;
-                Light.transform.rotation = Quaternion.Euler(op, 0, 0);
+                var angle = System.Hour * 360f / 24f;
+                Light.transform.rotation = Quaternion.Euler(angle, 0, 0);
             }
         }
     }
