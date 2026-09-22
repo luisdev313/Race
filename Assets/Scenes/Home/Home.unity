@@ -171,6 +171,13 @@ MonoBehaviour:
   CopyRight: {fileID: 1152361746}
   WorldSystem: {fileID: 2053501479}
   MoveCam: {fileID: 556892548}
+  ChangeColorCar:
+  - {fileID: 2100000, guid: cd72871f017e0d64487b2005f9f04e19, type: 2}
+  - {fileID: 2100000, guid: 834a38a5cbac1494eb3fb2098214fa1c, type: 2}
+  - {fileID: 2100000, guid: 3e0e81f203ddb7747b3d6f56a91297fb, type: 2}
+  - {fileID: 2100000, guid: 185ec055f14f44845b8d37229de8423d, type: 2}
+  - {fileID: 2100000, guid: e6d7b7f9db13ce44d9dce49bfc6b85fe, type: 2}
+  - {fileID: 2100000, guid: 34fa1bd0eb5fd324fa49f9b7a74ebe8b, type: 2}
 --- !u!1001 &458683215
 PrefabInstance:
   m_ObjectHideFlags: 0

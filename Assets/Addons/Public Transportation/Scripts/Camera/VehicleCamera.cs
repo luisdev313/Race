@@ -29,7 +29,15 @@ namespace Assets.Public_Transportation.Scripts.Camera
             CameraObject.name = "CameraTarget";
             TargetCamera = CameraObject;
             Follow.Follow = CameraObject.transform;
-            Follow.GetComponent<CinemachineFollow>().FollowOffset = OffsetCamera;
+            try
+            {
+                Follow.GetComponent<CinemachineFollow>().FollowOffset = OffsetCamera;
+            }
+            catch
+            {
+                Debug.LogWarning("CinemachineFollow component not found on the Follow camera.");
+            }
+            
         }
         private void Update()
         {

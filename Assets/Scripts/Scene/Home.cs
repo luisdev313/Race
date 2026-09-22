@@ -12,6 +12,7 @@ namespace Assets.Scripts.Scene
         public TMPro.TextMeshProUGUI CopyRight;
         public Time___Date WorldSystem;
         public Animator MoveCam;
+        public Material[] ChangeColorCar;
         private void Start()
         {
             var red = Random.Range(0, 255);
@@ -20,14 +21,25 @@ namespace Assets.Scripts.Scene
             var Colors = new Color32((byte)red, (byte)green, (byte)blue, 255);
             Title.color = Colors;
             Version.text = $"Build {Application.version}";
-            CopyRight.text = $"Copyright © {System.DateTime.Now.Year} {Application.productName}. All rights reserved.";
+            CopyRight.text = $"Copyright © {System.DateTime.Now.Year} {Application.companyName}. All rights reserved.";
             WorldSystem.Hour = Random.Range(1, 24);
             MoveCam.Play("Audi R8 Home Scene");
             MoveCam.speed = 0.1f;
+            this.Colors();
         }
         public void Scene(int index)
         {
             UnityEngine.SceneManagement.SceneManager.LoadScene(index);
+        }
+        void Colors()
+        {
+            foreach(var ColorCar in ChangeColorCar)
+            {
+                var red = Random.Range(0, 255);
+                var green = Random.Range(0, 255);
+                var blue = Random.Range(0, 255);
+                ColorCar.color = new Color32((byte)red, (byte)green, (byte)blue, 255);
+            }
         }
     }
 }
