@@ -1,7 +1,12 @@
-﻿using UnityEngine;
-using UnityEngine.UI;
- 
+﻿ 
 using Assets.Scripts.CarBluePrint;
+using Assets.Scripts.Money;
+using System.Collections.Generic;
+using System.Linq;
+using Unity.Jobs.LowLevel.Unsafe;
+using Unity.VisualScripting;
+using UnityEngine;
+using UnityEngine.UI;
 
 namespace Assets.Scripts.Garage
 {
@@ -63,6 +68,9 @@ namespace Assets.Scripts.Garage
         public RectTransform AccelerationBar;
         public RectTransform BrakingBar;
         public RectTransform HandlingBar;
+        [Header("Pay Car")]
+        public List<string> CarHavePlayer = new List<string>();
+        public GameObject MoneyPlayer;
         private void Start()
         {
             // Give ViewCar its own material instance so SetTexture doesn't
@@ -228,6 +236,28 @@ namespace Assets.Scripts.Garage
             AccelerationBar.sizeDelta = new Vector2(float.Parse(Acceleration.ToString()), 20); ;
             BrakingBar.sizeDelta = new Vector2(Braking, 20); ;
             HandlingBar.sizeDelta = new Vector2(Handling, 20); ;
+        }
+        public void _PriceCar()
+        {
+            if (!CarHavePlayer.Contains(NameCar))
+            {
+                var money = MoneyPlayer.GetComponent<Money.Money>();
+                if (money == null || money._Money < Price) return; // not enough money
+
+                money.DeleteMoney((float)Price);
+                CarHavePlayer.Add(NameCar);
+            }
+
+            SpawnCar();
+        }
+
+        void SpawnCar()
+        {
+            var prefab = Car.FirstOrDefault(c => c.name == NameCar);
+            if (prefab == null) { Debug.LogWarning($"Car not found: {NameCar}"); return; }
+
+            var obj = Instantiate(prefab, transform.position *10, transform.rotation);
+            obj.name = prefab.name;
         }
     }
 }

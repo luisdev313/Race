@@ -12,7 +12,7 @@ namespace Assets.Editor
         public Color32 CarColor;
         public Object Car;
         public Sprite ImageCar;
-        [MenuItem("Engine/CarSetup")]
+        [MenuItem("Engine/Car Setup")]
         static void DoIt()
         {
             GetWindow<CarSetup>("Car Setup");
