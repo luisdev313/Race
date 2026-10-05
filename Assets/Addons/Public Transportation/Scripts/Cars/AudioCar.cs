@@ -10,6 +10,8 @@ namespace Assets.Public_Transportation.Scripts.Cars
         public Info Info;
         public AudioClip EngineOn, EngineOff, EngineRun;
         public AudioSource EngineSound;
+        [Range(0,1)]
+        public float Volume;
         private void Start()
         {
             GetData();
@@ -17,7 +19,7 @@ namespace Assets.Public_Transportation.Scripts.Cars
         }
         private void Update()
         {
-          
+            EngineSound.volume = Volume;
             ControllerKey();
         }
         void GetData()

@@ -1,5 +1,6 @@
 ﻿using System.Collections;
 using Unity.Cinemachine;
+using UnityEditor;
 using UnityEngine;
 
 namespace Assets.Public_Transportation.Scripts.Camera
@@ -15,6 +16,8 @@ namespace Assets.Public_Transportation.Scripts.Camera
         public Vector3 OffsetCamera;
         [Header ("Vehicle Settings")]
         public GameObject Vehicle;
+        [Header("Camera HUD Settings")]
+        public Object CameraHudPrefab;
         private void Start()
         {
             GetData();
@@ -22,26 +25,32 @@ namespace Assets.Public_Transportation.Scripts.Camera
         public void GetData()
         {
             Follow = GameObject.FindObjectOfType<CinemachineCamera>();
-            OffsetCamera = new Vector3(0f, 1F, -12.89F);
-            var CameraObject= new GameObject("CameraTarget");
-            CameraObject.transform.SetParent(Vehicle.transform);
-            CameraObject.transform.localPosition = Vector3.zero;
-            CameraObject.name = "CameraTarget";
-            TargetCamera = CameraObject;
-            Follow.Follow = CameraObject.transform;
+            OffsetCamera = new Vector3(0f, 1F, -2.7f);
+         
+            Follow.Follow = TargetCamera.transform;
+
+            CreateCameraHud();
+        }
+        void CreateCameraHud()
+        {
+            var cameraHud =  Instantiate(CameraHudPrefab) as GameObject;
+            cameraHud.name = "CameraHud";
+            cameraHud.transform.SetParent(this.gameObject.transform);
+            cameraHud.transform.localPosition = new Vector3(0f, 0.3f, 0f);
+            cameraHud.transform.rotation = Quaternion.Euler(90, 0, 0);
+ 
+
+        }
+        private void Update()
+        {
             try
             {
-                Follow.GetComponent<CinemachineFollow>().FollowOffset = OffsetCamera;
+                Follow.GetComponent<CinemachineThirdPersonFollow>().ShoulderOffset = OffsetCamera;
             }
             catch
             {
                 Debug.LogWarning("CinemachineFollow component not found on the Follow camera.");
             }
-            
-        }
-        private void Update()
-        {
-        
             SetRotationCamera();
         }
         public void SetRotationCamera()

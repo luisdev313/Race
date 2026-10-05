@@ -12,6 +12,12 @@ namespace Assets.Editor
         public Color32 CarColor;
         public Object Car;
         public Sprite ImageCar;
+        [Header("Nitro Settings")]
+        public Vector3[] PositionNitro;
+        public Vector3[] RotationNitro;
+        public Vector3[] ScaleNitro;
+        public Material MatNitro;
+        public Object HUD;
         [MenuItem("Engine/Car Setup")]
         static void DoIt()
         {
@@ -19,7 +25,9 @@ namespace Assets.Editor
         }
         private void OnGUI()
         {
-            string[] Name = new string[] { "meshes", "colorsMesh", "materialsCar", "CarColor", "Car", "ImageCar" };
+            MatNitro= AssetDatabase.LoadAssetAtPath<Material>("Assets/Library/Media/Hud/Mat/Nitro.mat");
+            HUD = AssetDatabase.LoadAssetAtPath<Object>("Assets/Library/Respwan/UI/UI HUD.prefab");
+            string[] Name = new string[] { "meshes", "colorsMesh", "materialsCar", "CarColor", "Car", "ImageCar", "PositionNitro", "RotationNitro", "ScaleNitro" };
             Options(Name);
             var btn = GUILayout.Button("Respawn Car");
             if (btn)
@@ -32,6 +40,11 @@ namespace Assets.Editor
                 Items.CarColor = CarColor;
                 Items.Car = Car;
                 Items.ImageCar = ImageCar;
+                Items.PositionNitro = PositionNitro;
+                Items.RotationNitro = RotationNitro;
+                Items.ScaleNitro = ScaleNitro;
+                Items.MatNitro = MatNitro;
+                Items.HUD = HUD;
             }
         }
         void Options(string[] Name)

@@ -37,6 +37,12 @@ namespace Assets.Scripts.CarBluePrint
         public bool B;
         public bool C;
         public bool D;
+        [Header("Nitro Settings")]
+        public Vector3[] PositionNitro;
+        public Vector3[] RotationNitro;
+        public Vector3[] ScaleNitro;
+        public Material MatNitro;
+        public Object HUD;
         private void Start()
         {
             SetPerformance();
@@ -84,6 +90,13 @@ namespace Assets.Scripts.CarBluePrint
             obj.transform.localScale = transform.localScale;
             obj.name = Car.name;
             obj.tag = "CarPlayer";
+            var Scripts = obj.GetComponent<Assets.Scripts.Nitro.Nitro>();
+            Scripts.PositionNitro = PositionNitro;
+            Scripts.RotationNitro = RotationNitro;
+            Scripts.ScaleNitro = ScaleNitro;
+            Scripts.MatNitro = MatNitro;
+            var Hud = Instantiate(HUD) as GameObject;
+            Hud.name = HUD.name;
         }
         private void Update()
         {
@@ -98,20 +111,27 @@ namespace Assets.Scripts.CarBluePrint
         }
         public void SetPerformance()
         {
-            var Source = GameObject.FindObjectOfType<Assets.Scripts.Garage.ShopCar>();
-            var TopSpeed = Mathf.Clamp01(this.TopSpeed / this.TopSpeedMax)* 100;
-            var Acceleration = Mathf.Clamp01(this.Acceleration / this.AccelerationMax) * 0.1f;
-            var Handling = Mathf.Clamp01(this.Handling / this.HandlingMax) * 1;
-            var Braking = Mathf.Clamp01(this.Braking / this.BrakingMax) * 90;
-            Source.TopSpeed = TopSpeed;
-            Source.Acceleration = Acceleration;
-            Source.Handling = Handling;
-            Source.Braking = Braking;
-            Source.Price = PriceCar;
-            Source.A = A;
-            Source.B = B;
-            Source.C = C;
-            Source.D = D;
+            try
+            {
+                var Source = GameObject.FindObjectOfType<Assets.Scripts.Garage.ShopCar>();
+                var TopSpeed = Mathf.Clamp01(this.TopSpeed / this.TopSpeedMax) * 100;
+                var Acceleration = Mathf.Clamp01(this.Acceleration / this.AccelerationMax) * 0.1f;
+                var Handling = Mathf.Clamp01(this.Handling / this.HandlingMax) * 1;
+                var Braking = Mathf.Clamp01(this.Braking / this.BrakingMax) * 90;
+                Source.TopSpeed = TopSpeed;
+                Source.Acceleration = Acceleration;
+                Source.Handling = Handling;
+                Source.Braking = Braking;
+                Source.Price = PriceCar;
+                Source.A = A;
+                Source.B = B;
+                Source.C = C;
+                Source.D = D;
+            }
+            catch
+            {
+                Debug.Log($"Not Found Shop Car");
+            }
         }
     }
 }

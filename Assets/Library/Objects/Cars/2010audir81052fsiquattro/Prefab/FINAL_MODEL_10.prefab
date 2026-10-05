@@ -3923,6 +3923,7 @@ MonoBehaviour:
   EngineOff: {fileID: 8300000, guid: 1bf2d06b70d3071408e35172166f3609, type: 3}
   EngineRun: {fileID: 8300000, guid: 1414b9a80b9506e41af0cf4c5b6d322b, type: 3}
   EngineSound: {fileID: 0}
+  Volume: 0
 --- !u!114 &3437508712885021402
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -3940,12 +3941,12 @@ MonoBehaviour:
   FuelConsumptionRate: 0.001
   Oil: 100
   OilConsumptionRate: 0.001
-  Speed: 17
-  BoostMultiplier: 3.71
+  Speed: 39.6
+  BoostMultiplier: 1
   MomentumDecay: 1
   Momentum: 0
-  SteerStep: 2.96
-  MaxSteerAngle: 71.6
+  SteerStep: 5
+  MaxSteerAngle: 90
   SteerAngle: 0
   LightsOn: 0
   ControlsFilePath: 
@@ -4028,6 +4029,7 @@ MonoBehaviour:
   MoveSpeedCamera: 1
   OffsetCamera: {x: 0, y: 0, z: 0}
   Vehicle: {fileID: 2488541986132719701}
+  CameraHudPrefab: {fileID: 6734443903639362566, guid: 5830e3934a76ab347ac968fe0b1624d4, type: 3}
 --- !u!1 &2521081615578428358 stripped
 GameObject:
   m_CorrespondingSourceObject: {fileID: -8307781977859606846, guid: dc926006061b64744934db4d5959b567, type: 3}

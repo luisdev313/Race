@@ -134,16 +134,16 @@ namespace Assets.PublicTransportation.Scripts.Cars
             // ── Forward / Backward ──────────────────────────────────────────
             if (forward)
             {
-                transform.Translate(Vector3.forward * speed, Space.Self);
-                _info.Momentum += speed;
+                transform.Translate(Vector3.forward * Time.deltaTime* speed, Space.Self);
+                _info.Momentum += Time.deltaTime * speed;
                 SpinWheels(1f);
                 audio.RunEngine();
             }
 
             if (backward)
             {
-                transform.Translate(Vector3.back * speed, Space.Self);
-                _info.Momentum -= speed;
+                transform.Translate(Vector3.back * Time.deltaTime * speed, Space.Self);
+                _info.Momentum -= Time.deltaTime * speed;
                 SpinWheels(-1f); audio.RunEngine();
             }
 

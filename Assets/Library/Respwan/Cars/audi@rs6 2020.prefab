@@ -671,7 +671,7 @@ MonoBehaviour:
   - {fileID: 2100000, guid: 832082e504a4c9646bd06a0a7544f0a0, type: 2}
   CarColor:
     serializedVersion: 2
-    rgba: 3026598
+    rgba: 4281216678
   Car: {fileID: 4182416665239354681, guid: 678cf6a21377e4444b3f3a89dc5ac7f7, type: 3}
   ImageCar: {fileID: -963788798, guid: 7fe8731edd8fe8b46b32d562bb828351, type: 3}
   _RespwanCar: 0
@@ -684,3 +684,14 @@ MonoBehaviour:
   B: 1
   C: 0
   D: 0
+  PositionNitro:
+  - {x: 0.0048, y: 0.00881, z: -0.02874}
+  - {x: -0.00623, y: 0.00881, z: -0.02874}
+  RotationNitro:
+  - {x: 0, y: 0, z: 0}
+  - {x: 0, y: 0, z: 0}
+  ScaleNitro:
+  - {x: 0.0005, y: 0.003, z: 0.0009754084}
+  - {x: 0.0005, y: 0.003, z: 0.0009754084}
+  MatNitro: {fileID: 2100000, guid: 1abae97a398a3d343bb5f4bcf22e5183, type: 2}
+  HUD: {fileID: 8071339318753427015, guid: fe46ab721830cef42a2aa0cd3e19b57f, type: 3}

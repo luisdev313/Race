@@ -1624,6 +1624,7 @@ MonoBehaviour:
   MoveSpeedCamera: 1
   OffsetCamera: {x: 0, y: 0, z: 0}
   Vehicle: {fileID: 4182416665239354681}
+  CameraHudPrefab: {fileID: 6734443903639362566, guid: 5830e3934a76ab347ac968fe0b1624d4, type: 3}
 --- !u!114 &3191548065326837819
 MonoBehaviour:
   m_ObjectHideFlags: 0
