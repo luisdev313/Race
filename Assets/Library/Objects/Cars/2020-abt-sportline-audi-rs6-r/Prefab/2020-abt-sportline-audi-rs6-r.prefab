@@ -1642,6 +1642,7 @@ MonoBehaviour:
   EngineOff: {fileID: 8300000, guid: 77548c988e7c3004f87db70121332ca1, type: 3}
   EngineRun: {fileID: 8300000, guid: 409ea115e55532f4e8204da289dac6c1, type: 3}
   EngineSound: {fileID: 0}
+  Volume: 0
 --- !u!114 &4282450593642625826
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -1659,7 +1660,7 @@ MonoBehaviour:
   FuelConsumptionRate: 0.01
   Oil: 100
   OilConsumptionRate: 0.01
-  Speed: 5
+  Speed: 26.3
   BoostMultiplier: 2
   MomentumDecay: 1
   Momentum: 0

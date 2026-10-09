@@ -301,7 +301,7 @@ Material:
     - _ZWrite: 1
     m_Colors:
     - _BaseColor: {r: 0.9063317, g: 0.19110268, b: 0.19110268, a: 1}
-    - _Color: {r: 0.6509804, g: 0.18039216, b: 0.18039216, a: 0}
+    - _Color: {r: 0.25882354, g: 0.7254902, b: 0.5411765, a: 1}
     - _DiffusionProfileAsset: {r: 0, g: 0, b: 0, a: 0}
     - _DoubleSidedConstants: {r: 1, g: 1, b: -1, a: 0}
     - _EmissionColor: {r: 1, g: 1, b: 1, a: 1}

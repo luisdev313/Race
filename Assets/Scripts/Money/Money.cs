@@ -13,7 +13,7 @@ namespace Assets.Scripts.Money
         public float _Money = 25555;
         private void Start()
         {
-            ImportData();
+            //ImportData();
         }
 
         // Update is called once per frame

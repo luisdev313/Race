@@ -3,8 +3,6 @@ using Assets.Scripts.CarBluePrint;
 using Assets.Scripts.Money;
 using System.Collections.Generic;
 using System.Linq;
-using Unity.Jobs.LowLevel.Unsafe;
-using Unity.VisualScripting;
 using UnityEngine;
 using UnityEngine.UI;
 
@@ -73,6 +71,7 @@ namespace Assets.Scripts.Garage
         public GameObject MoneyPlayer;
         private void Start()
         {
+            MoneyPlayer = GameObject.FindObjectOfType<Money.Money>().gameObject;
             // Give ViewCar its own material instance so SetTexture doesn't
             // leak into the shared material asset (and persist in the editor).
             if (ViewCar != null && ViewCar.material != null)
@@ -253,11 +252,32 @@ namespace Assets.Scripts.Garage
 
         void SpawnCar()
         {
-            var prefab = Car.FirstOrDefault(c => c.name == NameCar);
-            if (prefab == null) { Debug.LogWarning($"Car not found: {NameCar}"); return; }
-
-            var obj = Instantiate(prefab, transform.position *10, transform.rotation);
-            obj.name = prefab.name;
+            int a;
+            int b = Car.Length;
+            for (a = 0; a < b; a++)
+            {
+                var Source = GameObject.FindObjectsOfType<BluePrintCars>();
+                foreach(var CarBLUEpRINT in Source)
+                {
+                    Destroy(CarBLUEpRINT);
+                }
+                if (Car[a].name == $"{NameCar}@{ClassName}")
+                {
+                    var obj = (GameObject)Instantiate(Car[a]);
+                    obj.name = Car[a].name;
+                
+                    var Scripts = obj.GetComponent<BluePrintCars>();
+                    byte Red = byte.Parse(Random.Range(0, 255).ToString());
+                    byte Green = byte.Parse(Random.Range(0, 255).ToString());
+                    byte Blue = byte.Parse(Random.Range(0, 255).ToString());
+                    byte Alpha = 255;
+                    Scripts.CarColor = new Color32(Red,Green,Blue,Alpha);
+                    Scripts._RespwanCar = true;
+                }
+            }
+            Destroy(GameObject.FindObjectOfType<ManagerGarage>().Car);
+            Destroy(Form);
         }
+ 
     }
 }

@@ -1,7 +1,10 @@
-﻿ 
+﻿
+using Assets.PublicTransportation.Scripts.Info;
+using Assets.Scripts.Garage;
 using System.Collections;
  
 using UnityEngine;
+using UnityEngine.UI;
 
 namespace Assets.Scripts.CarBluePrint
 {
@@ -62,10 +65,8 @@ namespace Assets.Scripts.CarBluePrint
             colorsMesh = new Color32[b];    
             for (a = 0; a < b; a++)
             {
-              var Red = byte.Parse(Random.Range(0, 255).ToString());
-              var Green = byte.Parse(Random.Range(0, 255).ToString());
-              var Blue = byte.Parse(Random.Range(0, 255).ToString());
-              colorsMesh[a] = new Color32(Red, Green, Blue, 255);
+ 
+                colorsMesh[a] = Color.darkRed;
             }
             ShowMesh();
         }
@@ -86,17 +87,23 @@ namespace Assets.Scripts.CarBluePrint
         }
         public void RespwanCar()
         {
-            var  obj = (GameObject)Instantiate(Car, transform.position, transform.rotation);
+            var Garage = GameObject.FindObjectOfType<ManagerGarage>().gameObject;
+            var  obj = (GameObject)Instantiate(Car);
+            obj.transform.position = Garage.transform.position;
+            var ConfigCar =obj.GetComponent<Info>();
+            ConfigCar.Speed = TopSpeed;
+            ConfigCar.BoostMultiplier = Acceleration;
             obj.transform.localScale = transform.localScale;
             obj.name = Car.name;
             obj.tag = "CarPlayer";
-            var Scripts = obj.GetComponent<Assets.Scripts.Nitro.Nitro>();
+            var Scripts = obj.AddComponent<Assets.Scripts.Nitro.Nitro>();
             Scripts.PositionNitro = PositionNitro;
             Scripts.RotationNitro = RotationNitro;
             Scripts.ScaleNitro = ScaleNitro;
             Scripts.MatNitro = MatNitro;
             var Hud = Instantiate(HUD) as GameObject;
             Hud.name = HUD.name;
+    
         }
         private void Update()
         {
@@ -104,9 +111,11 @@ namespace Assets.Scripts.CarBluePrint
         }
         void ChangeColorCar()
         {
-            foreach(var ColorCar in materialsCar)
+            int a;
+            int b = materialsCar.Length;
+            for (a = 0; a < b; a++)
             {
-                ColorCar.color = CarColor;
+                materialsCar[a].color = CarColor;
             }
         }
         public void SetPerformance()
@@ -133,5 +142,6 @@ namespace Assets.Scripts.CarBluePrint
                 Debug.Log($"Not Found Shop Car");
             }
         }
+     
     }
 }

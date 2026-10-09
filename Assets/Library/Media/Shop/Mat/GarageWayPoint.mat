@@ -87,7 +87,7 @@ Material:
         m_Scale: {x: 1, y: 1}
         m_Offset: {x: 0, y: 0}
     - _SampleTexture2D_4783fa409f714f58aae079882b0f2d21_Texture_1_Texture2D:
-        m_Texture: {fileID: 2800000, guid: e5c68ddfc00e79242b51c5c57cc6b5a1, type: 3}
+        m_Texture: {fileID: 2800000, guid: a2626e76d8368cc4fa5aca5be753292f, type: 3}
         m_Scale: {x: 1, y: 1}
         m_Offset: {x: 0, y: 0}
     - _SpecularColorMap:

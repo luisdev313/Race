@@ -408,4 +408,5 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Assets.Scripts.Money.Money
   MoneyText: {fileID: 371953540419539588}
+  MoneyAnimation: {fileID: 8740926622782691794}
   _Money: 151057

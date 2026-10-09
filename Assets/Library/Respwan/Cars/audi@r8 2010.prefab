@@ -904,7 +904,7 @@ MonoBehaviour:
   Acceleration: 1
   Braking: 25
   Handling: 47
-  PriceCar: 55375
+  PriceCar: 1000
   A: 1
   B: 0
   C: 0
