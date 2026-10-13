@@ -89,7 +89,11 @@ namespace Assets.Scripts.Nitro
 
             // Boost with no Rigidbody: move the transform every frame while nitro is on
             if (RespawnNitro && _carBody == null)
-                Car.Translate(Vector3.forward * BoostSpeed * Time.deltaTime);
+                try
+                {
+                    Car.Translate(Vector3.forward * BoostSpeed * Time.deltaTime);
+                }
+                catch { }
         }
 
         void FixedUpdate()

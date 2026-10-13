@@ -1,6 +1,6 @@
-﻿ 
+﻿
 using Assets.Scripts.CarBluePrint;
-using Assets.Scripts.Money;
+using Assets.Scripts.Nitro;
 using System.Collections.Generic;
 using System.Linq;
 using UnityEngine;
@@ -69,9 +69,11 @@ namespace Assets.Scripts.Garage
         [Header("Pay Car")]
         public List<string> CarHavePlayer = new List<string>();
         public GameObject MoneyPlayer;
+        [Header("Money")]
+        public Object Money;
         private void Start()
         {
-            MoneyPlayer = GameObject.FindObjectOfType<Money.Money>().gameObject;
+            MoneyPlayer = GameObject.FindObjectOfType<Money>().gameObject;
             // Give ViewCar its own material instance so SetTexture doesn't
             // leak into the shared material asset (and persist in the editor).
             if (ViewCar != null && ViewCar.material != null)
@@ -84,7 +86,8 @@ namespace Assets.Scripts.Garage
             Performance();
             ClassRATING();
             RefreshNames();
-          
+            var obj = Instantiate(Money) as GameObject;
+            obj.name = Money.name;
         }
        
         private void OnDestroy()
@@ -240,7 +243,7 @@ namespace Assets.Scripts.Garage
         {
             if (!CarHavePlayer.Contains(NameCar))
             {
-                var money = MoneyPlayer.GetComponent<Money.Money>();
+                var money = MoneyPlayer.GetComponent<Money>();
                 if (money == null || money._Money < Price) return; // not enough money
 
                 money.DeleteMoney((float)Price);
@@ -277,6 +280,8 @@ namespace Assets.Scripts.Garage
             }
             Destroy(GameObject.FindObjectOfType<ManagerGarage>().Car);
             Destroy(Form);
+            Destroy(GameObject.Find("UI HUD"));
+            Destroy(GameObject.Find(Money.name));
         }
  
     }

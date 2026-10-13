@@ -87,9 +87,18 @@ namespace Assets.Scripts.CarBluePrint
         }
         public void RespwanCar()
         {
-            var Garage = GameObject.FindObjectOfType<ManagerGarage>().gameObject;
-            var  obj = (GameObject)Instantiate(Car);
-            obj.transform.position = Garage.transform.position;
+            var obj = (GameObject)Instantiate(Car);
+            try
+            {
+                var Garage = GameObject.FindObjectOfType<ManagerGarage>().gameObject;
+                obj.transform.position = Garage.transform.position;
+            }
+            catch 
+            {
+                obj.transform.position = transform.position;
+            }
+     
+        
             var ConfigCar =obj.GetComponent<Info>();
             ConfigCar.Speed = TopSpeed;
             ConfigCar.BoostMultiplier = Acceleration;

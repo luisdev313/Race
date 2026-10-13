@@ -34,6 +34,7 @@ namespace Assets.Scripts.HUD
         [Header("Position Settings")]
         public TMPro.TextMeshProUGUI PositionText;
         public TMPro.TextMeshProUGUI AddPositionText;
+
         private void Start()
         {
             info = GameObject.FindObjectOfType<Info>();
@@ -44,6 +45,7 @@ namespace Assets.Scripts.HUD
 
             if (_Nitro != null && NitroBar != null)
                 _Nitro.NitroFull = NitroBar.fillAmount >= NitroReadyAt;
+      
         }
         private void Update()
         {
