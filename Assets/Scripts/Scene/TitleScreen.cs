@@ -4,7 +4,7 @@ using UnityEngine;
 
 namespace Assets.Scripts.Scene
 {
-    public class Home : MonoBehaviour
+    public class TitleScreen : MonoBehaviour
     {
         [Header("Home Text")]
         public TMPro.TextMeshProUGUI Title;
@@ -21,11 +21,19 @@ namespace Assets.Scripts.Scene
             var Colors = new Color32((byte)red, (byte)green, (byte)blue, 255);
             Title.color = Colors;
             Version.text = $"Build {Application.version}";
-            CopyRight.text = $"Copyright © {System.DateTime.Now.Year} {Application.companyName}. All rights reserved.";
+            CopyRight.text = $"Copyright © {System.DateTime.Now.Year} - {Application.companyName}. All rights reserved.";
             WorldSystem.Hour = Random.Range(1, 24);
             MoveCam.Play("Audi R8 Home Scene");
             MoveCam.speed = 0.1f;
             this.Colors();
+        }
+        private void Update()
+        {
+            var AnyInput = Input.anyKey;
+            if (AnyInput)
+            {
+                Scene(1);
+            }
         }
         public void Scene(int index)
         {
