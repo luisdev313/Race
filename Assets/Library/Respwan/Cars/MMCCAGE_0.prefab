@@ -1,0 +1,153 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!1 &7404346721419381104
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 6649300197596058863}
+  - component: {fileID: 3512342349410753519}
+  m_Layer: 0
+  m_Name: MMCCAGE_0
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &6649300197596058863
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7404346721419381104}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &3512342349410753519
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7404346721419381104}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 0e38d452a146c9148b56dc1a58b07fd9, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Assets.Scripts.CarBluePrint.BluePrintCars
+  meshes:
+  - {fileID: -2672549236274137940, guid: 9bbdd32d50dc21d4fb6cae08c2d58e83, type: 3}
+  - {fileID: -4253207799579707281, guid: 9bbdd32d50dc21d4fb6cae08c2d58e83, type: 3}
+  - {fileID: -4397533367246574613, guid: 9bbdd32d50dc21d4fb6cae08c2d58e83, type: 3}
+  - {fileID: 453468822328535347, guid: 9bbdd32d50dc21d4fb6cae08c2d58e83, type: 3}
+  - {fileID: -4109498139656608307, guid: 9bbdd32d50dc21d4fb6cae08c2d58e83, type: 3}
+  - {fileID: 6893169370158260551, guid: 9bbdd32d50dc21d4fb6cae08c2d58e83, type: 3}
+  - {fileID: -6874079843999440487, guid: 9bbdd32d50dc21d4fb6cae08c2d58e83, type: 3}
+  - {fileID: 1324004774860904520, guid: 9bbdd32d50dc21d4fb6cae08c2d58e83, type: 3}
+  - {fileID: -4410198867688978246, guid: 9bbdd32d50dc21d4fb6cae08c2d58e83, type: 3}
+  - {fileID: 2415534060782521153, guid: 9bbdd32d50dc21d4fb6cae08c2d58e83, type: 3}
+  - {fileID: -5379152130646355280, guid: 9bbdd32d50dc21d4fb6cae08c2d58e83, type: 3}
+  - {fileID: -9096911026960833024, guid: 9bbdd32d50dc21d4fb6cae08c2d58e83, type: 3}
+  - {fileID: 1385646359254525444, guid: 9bbdd32d50dc21d4fb6cae08c2d58e83, type: 3}
+  - {fileID: -499774730386112074, guid: 9bbdd32d50dc21d4fb6cae08c2d58e83, type: 3}
+  - {fileID: 348483429512925205, guid: 9bbdd32d50dc21d4fb6cae08c2d58e83, type: 3}
+  - {fileID: 470233238086830657, guid: 9bbdd32d50dc21d4fb6cae08c2d58e83, type: 3}
+  - {fileID: -2916586445484656992, guid: 9bbdd32d50dc21d4fb6cae08c2d58e83, type: 3}
+  - {fileID: 3044960424526579887, guid: 9bbdd32d50dc21d4fb6cae08c2d58e83, type: 3}
+  - {fileID: -9213138641957911736, guid: 9bbdd32d50dc21d4fb6cae08c2d58e83, type: 3}
+  - {fileID: 1879119678447581064, guid: 9bbdd32d50dc21d4fb6cae08c2d58e83, type: 3}
+  - {fileID: 5166671732378811432, guid: 9bbdd32d50dc21d4fb6cae08c2d58e83, type: 3}
+  - {fileID: -3648310611032169006, guid: 9bbdd32d50dc21d4fb6cae08c2d58e83, type: 3}
+  - {fileID: 7884136948630186987, guid: 9bbdd32d50dc21d4fb6cae08c2d58e83, type: 3}
+  - {fileID: 8640594453438322013, guid: 9bbdd32d50dc21d4fb6cae08c2d58e83, type: 3}
+  - {fileID: 11449065530716690, guid: 9bbdd32d50dc21d4fb6cae08c2d58e83, type: 3}
+  - {fileID: 5286349645645575270, guid: 9bbdd32d50dc21d4fb6cae08c2d58e83, type: 3}
+  - {fileID: -6569717424167564444, guid: 9bbdd32d50dc21d4fb6cae08c2d58e83, type: 3}
+  - {fileID: -2413931706125841463, guid: 9bbdd32d50dc21d4fb6cae08c2d58e83, type: 3}
+  - {fileID: 549608497169227082, guid: 9bbdd32d50dc21d4fb6cae08c2d58e83, type: 3}
+  - {fileID: -1339875208197041518, guid: 9bbdd32d50dc21d4fb6cae08c2d58e83, type: 3}
+  - {fileID: -1643743963822303386, guid: 9bbdd32d50dc21d4fb6cae08c2d58e83, type: 3}
+  - {fileID: -2875578248295001286, guid: 9bbdd32d50dc21d4fb6cae08c2d58e83, type: 3}
+  - {fileID: -3033167009807646143, guid: 9bbdd32d50dc21d4fb6cae08c2d58e83, type: 3}
+  - {fileID: 1283632637409694326, guid: 9bbdd32d50dc21d4fb6cae08c2d58e83, type: 3}
+  - {fileID: -2927498678577211071, guid: 9bbdd32d50dc21d4fb6cae08c2d58e83, type: 3}
+  - {fileID: -4132177630218736658, guid: 9bbdd32d50dc21d4fb6cae08c2d58e83, type: 3}
+  - {fileID: 7906556701900272464, guid: 9bbdd32d50dc21d4fb6cae08c2d58e83, type: 3}
+  - {fileID: -2855573374022400587, guid: 9bbdd32d50dc21d4fb6cae08c2d58e83, type: 3}
+  - {fileID: 1471018128075299137, guid: 9bbdd32d50dc21d4fb6cae08c2d58e83, type: 3}
+  - {fileID: 1209814331105814531, guid: 9bbdd32d50dc21d4fb6cae08c2d58e83, type: 3}
+  - {fileID: -6789159239840314314, guid: 9bbdd32d50dc21d4fb6cae08c2d58e83, type: 3}
+  - {fileID: 6881564443915662739, guid: 9bbdd32d50dc21d4fb6cae08c2d58e83, type: 3}
+  - {fileID: -2811041906293593553, guid: 9bbdd32d50dc21d4fb6cae08c2d58e83, type: 3}
+  - {fileID: -5514467216220033700, guid: 9bbdd32d50dc21d4fb6cae08c2d58e83, type: 3}
+  - {fileID: 6493130055680026349, guid: 9bbdd32d50dc21d4fb6cae08c2d58e83, type: 3}
+  - {fileID: 8533927583373254953, guid: 9bbdd32d50dc21d4fb6cae08c2d58e83, type: 3}
+  - {fileID: -3494269231682566116, guid: 9bbdd32d50dc21d4fb6cae08c2d58e83, type: 3}
+  - {fileID: 924818719999605874, guid: 9bbdd32d50dc21d4fb6cae08c2d58e83, type: 3}
+  - {fileID: 2797706769790338068, guid: 9bbdd32d50dc21d4fb6cae08c2d58e83, type: 3}
+  - {fileID: 8832581225141256039, guid: 9bbdd32d50dc21d4fb6cae08c2d58e83, type: 3}
+  - {fileID: 7139057410072431160, guid: 9bbdd32d50dc21d4fb6cae08c2d58e83, type: 3}
+  - {fileID: -3185138019938629299, guid: 9bbdd32d50dc21d4fb6cae08c2d58e83, type: 3}
+  - {fileID: -7138129308923934311, guid: 9bbdd32d50dc21d4fb6cae08c2d58e83, type: 3}
+  - {fileID: 2939296793966752500, guid: 9bbdd32d50dc21d4fb6cae08c2d58e83, type: 3}
+  - {fileID: -7749485665394630790, guid: 9bbdd32d50dc21d4fb6cae08c2d58e83, type: 3}
+  - {fileID: -3682177016558155414, guid: 9bbdd32d50dc21d4fb6cae08c2d58e83, type: 3}
+  - {fileID: 1268512832504988419, guid: 9bbdd32d50dc21d4fb6cae08c2d58e83, type: 3}
+  - {fileID: -730082055448623626, guid: 9bbdd32d50dc21d4fb6cae08c2d58e83, type: 3}
+  - {fileID: -461831061353770305, guid: 9bbdd32d50dc21d4fb6cae08c2d58e83, type: 3}
+  - {fileID: -7884479858238097666, guid: 9bbdd32d50dc21d4fb6cae08c2d58e83, type: 3}
+  - {fileID: -5811570218641235792, guid: 9bbdd32d50dc21d4fb6cae08c2d58e83, type: 3}
+  - {fileID: 8839537773335065172, guid: 9bbdd32d50dc21d4fb6cae08c2d58e83, type: 3}
+  - {fileID: -3983201939873292048, guid: 9bbdd32d50dc21d4fb6cae08c2d58e83, type: 3}
+  - {fileID: 3939972798677420261, guid: 9bbdd32d50dc21d4fb6cae08c2d58e83, type: 3}
+  colorsMesh:
+    serializedVersion: 2
+    rgba: 4294967295
+  materialsCar:
+  - {fileID: 2100000, guid: 49dc37de63476274fa22bb9b14c90ff8, type: 2}
+  - {fileID: 2100000, guid: ca53fa8a3e13c524da828a3f7ea971e4, type: 2}
+  - {fileID: 2100000, guid: 8948db7243a5e4b42b84bb70e5123ad9, type: 2}
+  - {fileID: 2100000, guid: 591bd94c9eaa9854c8318953ff7d0a7c, type: 2}
+  - {fileID: 2100000, guid: 70c6bc54e9053194cb9562924a64f7f3, type: 2}
+  - {fileID: 2100000, guid: 78d5af9a2dad571499177a90851d77e6, type: 2}
+  - {fileID: 2100000, guid: 0904cbf1b8277084ba9843a533dff5ab, type: 2}
+  - {fileID: 2100000, guid: 177a7d33756c78c40aa4af56e8ff12a1, type: 2}
+  - {fileID: 2100000, guid: d2140498c056cba41b9337cd4c030c40, type: 2}
+  - {fileID: 2100000, guid: cde88af0da0ec894bbcc95c9b8880534, type: 2}
+  - {fileID: 2100000, guid: 24bb20fb769c6bd40b55f5352a0982f3, type: 2}
+  - {fileID: 2100000, guid: 0dd949f13ed89b744b59830094a9e676, type: 2}
+  CarColor:
+    serializedVersion: 2
+    rgba: 4278190335
+  Car: {fileID: 2489611653917207146, guid: 468beb903dcca5942a892637e62f2086, type: 3}
+  ImageCar: {fileID: 1040572215, guid: ed5001203dd6dd04eb29eb2d47c0e981, type: 3}
+  _RespwanCar: 1
+  TopSpeed: 28
+  Acceleration: 28
+  Braking: 28
+  Handling: 28
+  PriceCar: 1000
+  A: 1
+  B: 0
+  C: 0
+  D: 0
+  PositionNitro:
+  - {x: 0.5768, y: 0.95, z: -2.77}
+  - {x: -0.72, y: 0.95, z: -2.77}
+  RotationNitro:
+  - {x: 0, y: 0, z: 0}
+  - {x: 0, y: 0, z: 0}
+  ScaleNitro:
+  - {x: 0.0745516, y: 1, z: 0.48}
+  - {x: 0.0745516, y: 1, z: 0.48}
+  MatNitro: {fileID: 2100000, guid: 1abae97a398a3d343bb5f4bcf22e5183, type: 2}
+  HUD: {fileID: 8071339318753427015, guid: fe46ab721830cef42a2aa0cd3e19b57f, type: 3}

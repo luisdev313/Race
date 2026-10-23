@@ -7,7 +7,7 @@ namespace Assets.Editor
     {
         [Header("Options Car")]
         public Mesh[] meshes;
-        public Color32[] colorsMesh;
+        public Color32 colorsMesh;
         public Material[] materialsCar;
         public Color32 CarColor;
         public Object Car;

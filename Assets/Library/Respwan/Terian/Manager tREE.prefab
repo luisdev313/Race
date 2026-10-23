@@ -1,0 +1,61 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!1 &7183092716170251873
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1641081011719941042}
+  - component: {fileID: 2865870220730890839}
+  m_Layer: 0
+  m_Name: Manager tREE
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &1641081011719941042
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7183092716170251873}
+  serializedVersion: 2
+  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
+  m_LocalPosition: {x: 503, y: 3.72832, z: 503}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &2865870220730890839
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7183092716170251873}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 276f1ca5a95445d48ad5f8100aa79b05, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Assets.ObjectRespwanSystem.Scripts.Create_Tree.TreeRespawner
+  areaSize: {x: 1000, y: 1000}
+  raycastHeight: 50
+  treePrefabs:
+  - {fileID: 8881602162660645698, guid: f193c3c94f4abdd4a8aec9de27ba0a12, type: 3}
+  maxTrees: 1000
+  minSpacing: 4
+  maxPlacementAttempts: 30
+  avoidRoads: 1
+  roadBuffer: 2
+  terrainMask:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  maxSlope: 40
+  respawnDelayMin: 60
+  respawnDelayMax: 180

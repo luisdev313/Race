@@ -102,7 +102,7 @@ namespace Assets.Scripts.HUD
         }
         void GetSpeed()
         {
-            if (TopSpeed > -1)
+            if (TopSpeed > -1 && TopSpeed < 600)
             {
                 var op = TopSpeed * 1 / 600;
                 SpeedText.text = $"{TopSpeed}";

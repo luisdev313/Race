@@ -1,10 +1,6 @@
-﻿
-using Assets.PublicTransportation.Scripts.Info;
+﻿using Assets.PublicTransportation.Scripts.Info;
 using Assets.Scripts.Garage;
-using System.Collections;
- 
 using UnityEngine;
-using UnityEngine.UI;
 
 namespace Assets.Scripts.CarBluePrint
 {
@@ -12,20 +8,22 @@ namespace Assets.Scripts.CarBluePrint
     {
         [Header("Options Car")]
         public Mesh[] meshes;
-        public Color32[] colorsMesh;
+        public Color32 colorsMesh;
         public Material[] materialsCar;
         public Color32 CarColor;
         public Object Car;
         public Sprite ImageCar;
+
         [Header("Options Car Performance")]
         public bool _RespwanCar;
+
         [Header("PERFORMANCE Car")]
-          float TopSpeedMax = 600;
-          float AccelerationMax = 600;
-          float BrakingMax = 600;
-          float HandlingMax = 600;
- 
-         [Range(0,600)]
+        const float TopSpeedMax = 600f;
+        const float AccelerationMax = 600f;
+        const float BrakingMax = 600f;
+        const float HandlingMax = 600f;
+
+        [Range(0, 600)]
         public float TopSpeed;
         [Range(0, 600)]
         public float Acceleration;
@@ -35,122 +33,179 @@ namespace Assets.Scripts.CarBluePrint
         public float Handling;
         [Range(1000, 9000000)]
         public float PriceCar;
+
         [Header("Class Car")]
         public bool A;
         public bool B;
         public bool C;
         public bool D;
+
         [Header("Nitro Settings")]
         public Vector3[] PositionNitro;
         public Vector3[] RotationNitro;
         public Vector3[] ScaleNitro;
         public Material MatNitro;
         public Object HUD;
+
+        // Runtime references, so a second RespwanCar() replaces the old car
+        // instead of stacking cars and HUDs on top of each other.
+        private GameObject spawnedCar;
+        private GameObject spawnedHud;
+
+        // Only touch the materials when the color actually changes.
+        private Color32 lastAppliedColor;
+        private bool colorApplied;
+
         private void Start()
         {
             SetPerformance();
-            if (_RespwanCar == true)
+
+            if (_RespwanCar)
             {
                 RespwanCar();
             }
         }
+
         private void OnDrawGizmos()
         {
-            GenaratorCar();
-        }
-        void GenaratorCar()
-        {
-            int a;
-            int b = meshes.Length;
-            colorsMesh = new Color32[b];    
-            for (a = 0; a < b; a++)
-            {
- 
-                colorsMesh[a] = Color.darkRed;
-            }
             ShowMesh();
         }
+
         void ShowMesh()
         {
-            int a;
-            int b = meshes.Length;
-            int c;
-            int d = colorsMesh.Length;
-            for(a = 0; a < b; a++)
+            if (meshes == null) return;
+
+            Gizmos.color = colorsMesh;
+            for (int i = 0; i < meshes.Length; i++)
             {
-                for (c = 0; c < d; c++)
-                {
-                   Gizmos.color = colorsMesh[c];
-                   Gizmos.DrawMesh(meshes[a], transform.position, transform.rotation,transform.localScale);
-                }
+                // An empty slot in the array makes Gizmos.DrawMesh throw every frame.
+                if (meshes[i] == null) continue;
+                Gizmos.DrawMesh(meshes[i], transform.position, transform.rotation, transform.localScale);
             }
         }
+
         public void RespwanCar()
         {
-            var obj = (GameObject)Instantiate(Car);
+            // 'Car' is a plain UnityEngine.Object, so make sure it really is a prefab/GameObject.
+            var carPrefab = Car as GameObject;
+            if (carPrefab == null)
+            {
+                Debug.LogError($"[{name}] RespwanCar: 'Car' is empty or is not a GameObject/prefab.", this);
+                return;
+            }
+
+            if (spawnedCar != null)
+            {
+                Destroy(spawnedCar);
+                spawnedCar = null;
+            }
+
+            var garage = FindObjectOfType<ManagerGarage>();
+            Transform spawnPoint = garage != null ? garage.transform : transform;
+
+            var obj = Instantiate(carPrefab);
+
+            // Keep the car inactive while it is being configured. AddComponent runs Awake()
+            // immediately, so Nitro would otherwise start with empty position/rotation/scale arrays.
+            obj.SetActive(false);
+
+            obj.transform.position = spawnPoint.position;
+            obj.transform.localScale = transform.localScale;
+            obj.name = carPrefab.name;
+
             try
             {
-                var Garage = GameObject.FindObjectOfType<ManagerGarage>().gameObject;
-                obj.transform.position = Garage.transform.position;
+                obj.tag = "CarPlayer";
             }
-            catch 
+            catch (UnityException)
             {
-                obj.transform.position = transform.position;
+                Debug.LogError("Tag 'CarPlayer' does not exist. Add it in Edit > Project Settings > Tags and Layers.", this);
             }
-     
-        
-            var ConfigCar =obj.GetComponent<Info>();
-            ConfigCar.Speed = TopSpeed;
-            ConfigCar.BoostMultiplier = Acceleration;
-            obj.transform.localScale = transform.localScale;
-            obj.name = Car.name;
-            obj.tag = "CarPlayer";
-            var Scripts = obj.AddComponent<Assets.Scripts.Nitro.Nitro>();
-            Scripts.PositionNitro = PositionNitro;
-            Scripts.RotationNitro = RotationNitro;
-            Scripts.ScaleNitro = ScaleNitro;
-            Scripts.MatNitro = MatNitro;
-            var Hud = Instantiate(HUD) as GameObject;
-            Hud.name = HUD.name;
-    
+
+            var config = obj.GetComponent<Info>();
+            if (config != null)
+            {
+                config.Speed = TopSpeed;
+                config.BoostMultiplier = Acceleration;
+            }
+            else
+            {
+                Debug.LogWarning($"[{name}] RespwanCar: spawned car has no 'Info' component, speed was not applied.", this);
+            }
+
+            // Reuse the Nitro component if the prefab already has one, otherwise add it.
+            var nitro = obj.GetComponent<Assets.Scripts.Nitro.Nitro>();
+            if (nitro == null)
+            {
+                nitro = obj.AddComponent<Assets.Scripts.Nitro.Nitro>();
+            }
+            nitro.PositionNitro = PositionNitro;
+            nitro.RotationNitro = RotationNitro;
+            nitro.ScaleNitro = ScaleNitro;
+            nitro.MatNitro = MatNitro;
+
+            if (spawnedHud == null)
+            {
+                var hudPrefab = HUD as GameObject;
+                if (hudPrefab != null)
+                {
+                    spawnedHud = Instantiate(hudPrefab);
+                    spawnedHud.name = hudPrefab.name;
+                }
+                else
+                {
+                    Debug.LogWarning($"[{name}] RespwanCar: 'HUD' is empty or is not a GameObject/prefab.", this);
+                }
+            }
+
+            obj.SetActive(true);
+            spawnedCar = obj;
         }
+
         private void Update()
         {
             ChangeColorCar();
         }
+
         void ChangeColorCar()
         {
-            int a;
-            int b = materialsCar.Length;
-            for (a = 0; a < b; a++)
+            if (materialsCar == null) return;
+
+            if (colorApplied && SameColor(CarColor, lastAppliedColor)) return;
+
+            for (int i = 0; i < materialsCar.Length; i++)
             {
-                materialsCar[a].color = CarColor;
+                if (materialsCar[i] == null) continue;
+                materialsCar[i].color = CarColor;
             }
+
+            lastAppliedColor = CarColor;
+            colorApplied = true;
         }
+
+        static bool SameColor(Color32 a, Color32 b)
+        {
+            return a.r == b.r && a.g == b.g && a.b == b.b && a.a == b.a;
+        }
+
         public void SetPerformance()
         {
-            try
+            var source = FindObjectOfType<Assets.Scripts.Garage.ShopCar>();
+            if (source == null)
             {
-                var Source = GameObject.FindObjectOfType<Assets.Scripts.Garage.ShopCar>();
-                var TopSpeed = Mathf.Clamp01(this.TopSpeed / this.TopSpeedMax) * 100;
-                var Acceleration = Mathf.Clamp01(this.Acceleration / this.AccelerationMax) * 0.1f;
-                var Handling = Mathf.Clamp01(this.Handling / this.HandlingMax) * 1;
-                var Braking = Mathf.Clamp01(this.Braking / this.BrakingMax) * 90;
-                Source.TopSpeed = TopSpeed;
-                Source.Acceleration = Acceleration;
-                Source.Handling = Handling;
-                Source.Braking = Braking;
-                Source.Price = PriceCar;
-                Source.A = A;
-                Source.B = B;
-                Source.C = C;
-                Source.D = D;
+                Debug.Log("Not Found Shop Car");
+                return;
             }
-            catch
-            {
-                Debug.Log($"Not Found Shop Car");
-            }
+
+            source.TopSpeed = Mathf.Clamp01(TopSpeed / TopSpeedMax) * 100f;
+            source.Acceleration = Mathf.Clamp01(Acceleration / AccelerationMax) * 0.1f;
+            source.Handling = Mathf.Clamp01(Handling / HandlingMax) * 1f;
+            source.Braking = Mathf.Clamp01(Braking / BrakingMax) * 90f;
+            source.Price = PriceCar;
+            source.A = A;
+            source.B = B;
+            source.C = C;
+            source.D = D;
         }
-     
     }
 }
