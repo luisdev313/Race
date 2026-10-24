@@ -66,7 +66,7 @@ namespace Assets.PublicTransportation.Scripts.Cars
                 KeyCode.S,     // back
                 KeyCode.D,     // right
                 KeyCode.Q,     // left
-                KeyCode.Space, // boost
+                KeyCode.LeftShift, // boost
                 KeyCode.L,     // lights
             };
 

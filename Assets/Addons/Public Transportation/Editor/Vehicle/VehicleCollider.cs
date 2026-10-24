@@ -33,7 +33,7 @@ namespace Assets.Public_Transportation.Editor.Vehicle
             {
                 VehicleObject[a].AddComponent<MeshCollider>().convex= true;
             }
-            Vehicle.AddComponent<Rigidbody>().mass = 100;
+            Vehicle.AddComponent<Rigidbody>();
         }
     }
 }
