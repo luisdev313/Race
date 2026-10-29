@@ -160,6 +160,7 @@ namespace Assets.Scripts.CarBluePrint
 
             obj.SetActive(true);
             spawnedCar = obj;
+            Destroy(this.gameObject);
         }
 
         private void Update()

@@ -1,0 +1,179 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!1 &4140958716066945626
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 3601768415815625623}
+  - component: {fileID: 1133378052260389490}
+  - component: {fileID: 4067775498129167625}
+  - component: {fileID: 2552928998451577480}
+  - component: {fileID: 5545323430138927181}
+  - component: {fileID: 5742025277132901038}
+  - component: {fileID: 5611382852822093247}
+  - component: {fileID: 6349809695274756241}
+  m_Layer: 0
+  m_Name: World Manager
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &3601768415815625623
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4140958716066945626}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &1133378052260389490
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4140958716066945626}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 978daf5c29f914548aeeb47fd038a095, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Assets.ScadaUltimate.Scripts.World.SeasonsEffect
+  Spring: 0000000001000000
+  Summer: 0000000004000000
+  Autumn: 0100000002000000
+  Winter: 0200000003000000
+  SummerCustomDensityMultiplier: 0.4
+--- !u!114 &4067775498129167625
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4140958716066945626}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 8233dce8b4dae9447b6776b490339726, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Assets.ScadaUltimate.Scripts.World.Seasons
+  Spring: 01000000030000001f00000005000000
+  Summer: 01000000060000001f00000008000000
+  Autumn: 01000000090000001e0000000b000000
+  Winter: 010000000c0000001c00000002000000
+--- !u!114 &2552928998451577480
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4140958716066945626}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: b7ad23afb3d17794c9d6069539d771d2, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Assets.ScadaUltimate.Scripts.World.CloudsSeasons
+  clouds: {fileID: 0}
+  Seasons: {fileID: 0}
+  seasonsEffect: {fileID: 0}
+  TimeAndDate: {fileID: 0}
+--- !u!114 &5545323430138927181
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4140958716066945626}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: fa9898423599466488d35f7084bdbeba, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Assets.ScadaUltimate.Scripts.World.ObjectRespwanOnWorld
+  Sun: {fileID: 7234126154309663800, guid: 43bed0c3462949c4db18f944f9c9b644, type: 3}
+  Moon: {fileID: 9058325159072250697, guid: c63cd10975538a041b4aece058feb2af, type: 3}
+  Graphics: {fileID: 6816194298733426308, guid: 152d5635133aeec41a0a04bd50783807, type: 3}
+  LightOutFormPlanet: {fileID: 4386500454445021085, guid: f8e718c52a4d1674c8b3e88d38e34ca4, type: 3}
+--- !u!114 &5742025277132901038
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4140958716066945626}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d7529ec3ba5bfd94086339c49f78a243, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Assets.ScadaUltimate.Scripts.World.Time___Date
+  Hour: 14
+  Minute: 31
+  Second: 0
+  Day: 1
+  Month: 1
+  Year: 1900
+--- !u!114 &5611382852822093247
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4140958716066945626}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 612c0c2115a5c564790c969439df89c6, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Assets.ScadaUltimate.Scripts.World.SystemWorld
+  System: {fileID: 5742025277132901038}
+  worldRespwan: {fileID: 5545323430138927181}
+  Respwan: 0
+--- !u!114 &6349809695274756241
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4140958716066945626}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5db1b15eabe140845aa04bb88cb2e52b, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Assets.ScadaUltimate.Scripts.RotationSun
+  SpeedRotation: 0
+  Rotation: 0
+  Monday: 1
+  Tuesday: 0
+  Wednesday: 0
+  Thursday: 0
+  Friday: 0
+  Saturday: 0
+  Sunday: 0
+  Hour: 0
+  Minute: 0
+  Seconds: 0
+  Day: 0
+  Month: 0
+  Years: 0
+  Sun: {fileID: 7234126154309663800, guid: 43bed0c3462949c4db18f944f9c9b644, type: 3}
+  Moon: {fileID: 9058325159072250697, guid: c63cd10975538a041b4aece058feb2af, type: 3}
+  MaxHour: 24
+  MaxMin: 60
+  MaxSec: 60
+  MaxDay: 30
+  MaxMonth: 12
+  MaxYear: 3000
+  MaxRotation: 360
+  IsRespwan: 0
+  LightWorld: {fileID: 0}
+  Exposure: {fileID: 0}
+  Volume: {fileID: 11400000, guid: 2f31c7c055838fb4bb7371def0802e30, type: 2}
+  Files: 

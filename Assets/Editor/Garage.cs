@@ -13,23 +13,8 @@ namespace Assets.Editor
         {
             GetWindow<Garage>("Garage");
         }
-        private void OnGUI()
-        {
-             
-       
-         
-       
-        }
+    
      
-        void Options(string[] Options)
-        {
-            foreach(var Item in Options)
-            {
-                SerializedObject @object = new SerializedObject(this);
-                SerializedProperty property = @object.FindProperty(Item);
-                EditorGUILayout.PropertyField(property);
-                @object.ApplyModifiedProperties();
-            }
-        }
+      
     }
 }
