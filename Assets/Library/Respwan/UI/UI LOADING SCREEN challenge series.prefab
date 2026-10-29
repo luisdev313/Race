@@ -5329,7 +5329,7 @@ GameObject:
   - component: {fileID: 5712723115222537289}
   - component: {fileID: 6437667374412284217}
   m_Layer: 0
-  m_Name: UI LOADING SCREEN
+  m_Name: UI LOADING SCREEN challenge series
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
