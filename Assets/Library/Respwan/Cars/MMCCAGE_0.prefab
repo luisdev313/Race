@@ -150,4 +150,17 @@ MonoBehaviour:
   - {x: 0.0745516, y: 1, z: 0.48}
   - {x: 0.0745516, y: 1, z: 0.48}
   MatNitro: {fileID: 2100000, guid: 1abae97a398a3d343bb5f4bcf22e5183, type: 2}
+  Position:
+  - {x: 0.67, y: 0.385, z: -0.94}
+  - {x: -0.618, y: 0.385, z: -0.94}
+  Rotation:
+  - {x: -90, y: 0, z: 0}
+  - {x: -90, y: 0, z: 0}
+  Scale:
+  - {x: 1, y: 1, z: 1}
+  - {x: 1, y: 1, z: 1}
+  Fire: {fileID: 5783283082313568845, guid: 6a393d4f4b4c5c445b65fcce3b1ec795, type: 3}
   HUD: {fileID: 8071339318753427015, guid: fe46ab721830cef42a2aa0cd3e19b57f, type: 3}
+  textures:
+  - {fileID: 2800000, guid: 3c1163593e2c33747979c9b6fcb4b68a, type: 3}
+  - {fileID: 2800000, guid: b0876f55953045746a9b6a5e75a21c12, type: 3}

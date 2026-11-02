@@ -26,7 +26,7 @@ Transform:
   m_GameObject: {fileID: 6375099966118206686}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 498, y: 0, z: 500}
+  m_LocalPosition: {x: 500, y: 2.94233, z: -1}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -44,7 +44,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 276f1ca5a95445d48ad5f8100aa79b05, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Assets.ObjectRespwanSystem.Scripts.Create_Tree.TreeRespawner
-  areaSize: {x: 1000, y: 1000}
+  areaSize: {x: 1000, y: 2000}
   raycastHeight: 50
   treePrefabs:
   - {fileID: 8881602162660645698, guid: f193c3c94f4abdd4a8aec9de27ba0a12, type: 3}

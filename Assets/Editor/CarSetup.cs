@@ -16,6 +16,11 @@ namespace Assets.Editor
         public Vector3[] PositionNitro;
         public Vector3[] RotationNitro;
         public Vector3[] ScaleNitro;
+        public Vector3[] Position;
+        public Vector3[] Rotation;
+        public Vector3[] Scale;
+        public GameObject Fire;
+        public Texture[] textures;
         public Material MatNitro;
         public Object HUD;
         [MenuItem("Engine/Car Setup")]
@@ -27,7 +32,13 @@ namespace Assets.Editor
         {
             MatNitro= AssetDatabase.LoadAssetAtPath<Material>("Assets/Library/Media/Hud/Mat/Nitro.mat");
             HUD = AssetDatabase.LoadAssetAtPath<Object>("Assets/Library/Respwan/UI/UI HUD.prefab");
-            string[] Name = new string[] { "meshes", "colorsMesh", "materialsCar", "CarColor", "Car", "ImageCar", "PositionNitro", "RotationNitro", "ScaleNitro" };
+            Fire = AssetDatabase.LoadAssetAtPath<GameObject>("Assets/Library/Media/SmokeCar/Prefab/Nitro Fire.prefab");
+            textures = new Texture[]
+            {
+                AssetDatabase.LoadAssetAtPath<Texture>("Assets/Library/Media/SmokeCar/Texture/Nitro.png"),
+                AssetDatabase.LoadAssetAtPath<Texture>("Assets/Library/Media/SmokeCar/Texture/Normal.png")
+        };
+            string[] Name = new string[] { "meshes", "colorsMesh", "materialsCar", "CarColor", "Car", "ImageCar", "PositionNitro", "RotationNitro", "ScaleNitro", "Position", "Rotation", "Scale" };
             Options(Name);
             var btn = GUILayout.Button("Respawn Car");
             if (btn)
@@ -45,6 +56,11 @@ namespace Assets.Editor
                 Items.ScaleNitro = ScaleNitro;
                 Items.MatNitro = MatNitro;
                 Items.HUD = HUD;
+                Items.Position = Position;
+                Items.Rotation = Rotation;
+                Items.Scale = Scale;
+                Items.Fire = this.Fire;
+                Items.textures = textures;
             }
         }
         void Options(string[] Name)

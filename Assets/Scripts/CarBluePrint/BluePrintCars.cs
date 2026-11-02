@@ -45,7 +45,13 @@ namespace Assets.Scripts.CarBluePrint
         public Vector3[] RotationNitro;
         public Vector3[] ScaleNitro;
         public Material MatNitro;
+        [Header("Nitro Fire Settings")]
+        public Vector3[] Position;
+        public Vector3[] Rotation;
+        public Vector3[] Scale;
+        public GameObject Fire;
         public Object HUD;
+        public Texture[] textures;
 
         // Runtime references, so a second RespwanCar() replaces the old car
         // instead of stacking cars and HUDs on top of each other.
@@ -143,6 +149,16 @@ namespace Assets.Scripts.CarBluePrint
             nitro.RotationNitro = RotationNitro;
             nitro.ScaleNitro = ScaleNitro;
             nitro.MatNitro = MatNitro;
+            var Fire = obj.GetComponent<Assets.Scripts.Nitro.FireNitro>();
+            if (Fire == null)
+            {
+                Fire = obj.AddComponent<Assets.Scripts.Nitro.FireNitro>();
+            }
+            Fire.Position = Position;
+            Fire.Rotation = Rotation;
+            Fire.Scale = Scale;
+            Fire.Fire = this.Fire;
+            Fire.textures = textures;
 
             if (spawnedHud == null)
             {
