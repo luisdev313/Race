@@ -55,13 +55,13 @@ namespace Assets.Scripts.CarBluePrint
 
         // Runtime references, so a second RespwanCar() replaces the old car
         // instead of stacking cars and HUDs on top of each other.
-        private GameObject spawnedCar;
+        public GameObject spawnedCar;
         private GameObject spawnedHud;
 
         // Only touch the materials when the color actually changes.
         private Color32 lastAppliedColor;
         private bool colorApplied;
-
+        public BluePrintHero blueHero;
         private void Start()
         {
             SetPerformance();
@@ -94,6 +94,8 @@ namespace Assets.Scripts.CarBluePrint
         {
             // 'Car' is a plain UnityEngine.Object, so make sure it really is a prefab/GameObject.
             var carPrefab = Car as GameObject;
+            var HeroPrefab = blueHero;
+            Instantiate(HeroPrefab);
             if (carPrefab == null)
             {
                 Debug.LogError($"[{name}] RespwanCar: 'Car' is empty or is not a GameObject/prefab.", this);
@@ -176,9 +178,12 @@ namespace Assets.Scripts.CarBluePrint
 
             obj.SetActive(true);
             spawnedCar = obj;
+
+        }
+        public void DeleteScripts()
+        {
             Destroy(this.gameObject);
         }
-
         private void Update()
         {
             ChangeColorCar();

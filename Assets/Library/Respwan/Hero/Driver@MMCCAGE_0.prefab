@@ -1,0 +1,57 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!1 &725815728664703538
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 9011778214427887851}
+  - component: {fileID: 4608334377947627677}
+  m_Layer: 0
+  m_Name: Driver@MMCCAGE_0
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &9011778214427887851
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 725815728664703538}
+  serializedVersion: 2
+  m_LocalRotation: {x: -0, y: -0.7071068, z: -0, w: 0.7071068}
+  m_LocalPosition: {x: 374.16324, y: 3.5985713, z: -453.29245}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: -90, z: 0}
+--- !u!114 &4608334377947627677
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 725815728664703538}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: b044e4ad7354ace4ca1a8a354f8a2448, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Assets.Scripts.CarBluePrint.BluePrintHero
+  AnimationsDriver:
+  - {fileID: -6725352432464426422, guid: 591e1b6d260843041926b323e0910798, type: 3}
+  - {fileID: -7403626968912506656, guid: 591e1b6d260843041926b323e0910798, type: 3}
+  - {fileID: -3531006790138204026, guid: 591e1b6d260843041926b323e0910798, type: 3}
+  _Player: {fileID: 919132149155446097, guid: 3af13d02bfc31514ea311ebe2bb225de, type: 3}
+  controller: {fileID: 9100000, guid: b760ec167111e9944a5911f2642e4f22, type: 2}
+  AnimationPlayer: Driver
+  cars: {fileID: 0}
+  Position: {x: -0.456, y: -0.219, z: 1.346}
+  Rotation: {x: 0, y: -90, z: 0}
+  Scale: {x: 1, y: 1, z: 1}

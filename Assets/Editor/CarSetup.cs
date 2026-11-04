@@ -1,4 +1,5 @@
-﻿using UnityEditor;
+﻿using Assets.Scripts.CarBluePrint;
+using UnityEditor;
 using UnityEngine;
 
 namespace Assets.Editor
@@ -23,6 +24,7 @@ namespace Assets.Editor
         public Texture[] textures;
         public Material MatNitro;
         public Object HUD;
+        public BluePrintHero blueHero;
         [MenuItem("Engine/Car Setup")]
         static void DoIt()
         {
@@ -38,7 +40,7 @@ namespace Assets.Editor
                 AssetDatabase.LoadAssetAtPath<Texture>("Assets/Library/Media/SmokeCar/Texture/Nitro.png"),
                 AssetDatabase.LoadAssetAtPath<Texture>("Assets/Library/Media/SmokeCar/Texture/Normal.png")
         };
-            string[] Name = new string[] { "meshes", "colorsMesh", "materialsCar", "CarColor", "Car", "ImageCar", "PositionNitro", "RotationNitro", "ScaleNitro", "Position", "Rotation", "Scale" };
+            string[] Name = new string[] { "meshes", "colorsMesh", "materialsCar", "CarColor", "Car", "ImageCar", "PositionNitro", "RotationNitro", "ScaleNitro", "Position", "Rotation", "Scale", "blueHero" };
             Options(Name);
             var btn = GUILayout.Button("Respawn Car");
             if (btn)
@@ -61,6 +63,7 @@ namespace Assets.Editor
                 Items.Scale = Scale;
                 Items.Fire = this.Fire;
                 Items.textures = textures;
+                Items.blueHero = blueHero;
             }
         }
         void Options(string[] Name)
