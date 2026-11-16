@@ -1,0 +1,66 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!1 &6247602038753743391
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 8806735834084368850}
+  - component: {fileID: 8408267649877275331}
+  m_Layer: 0
+  m_Name: Forest_Race
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &8806735834084368850
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6247602038753743391}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &8408267649877275331
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6247602038753743391}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 80f4ca0058462cb40bae55a8d45e38ca, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Assets.Scripts.Race.RaceBluePrint
+  RacePicture: {fileID: -179922072, guid: 5b032b97350ddd648aa5bd3a9eff361d, type: 3}
+  Race:
+  - {fileID: 3163840992532788925, guid: 7b77123765b759648ad60adc5eca076b, type: 3}
+  - {fileID: 5431235019990162587, guid: ca55dfa6d58c1aa4baf44a1e9aec21d4, type: 3}
+  - {fileID: 3884395411195302430, guid: 2651f990759e2154a859781fc1982453, type: 3}
+  - {fileID: 8475515190440274164, guid: b73170561589a8a4a9ba5c3b72cfd63b, type: 3}
+  - {fileID: 8136224435492312340, guid: b97647a8ffa2fad40983b05f26a429bf, type: 3}
+  - {fileID: 8334357431885626776, guid: 7cfc4e24944381847b02983622afab3d, type: 3}
+  - {fileID: 5774290199963713350, guid: 38e6d5e561663e04e93d8079952f5a4c, type: 3}
+  NameRace: Forest
+  Lap: 1
+  Drivers:
+  - {fileID: 7404346721419381104, guid: edfc9a5ed6ddf1e4f87591b735b31e16, type: 3}
+  Sparse: 0
+  Cloudy: 0
+  Overcast: 0
+  Stormy: 1
+  Length: 2
+  Hours: 5
+  RespwanCar: []

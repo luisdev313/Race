@@ -1,5 +1,6 @@
 ﻿using Assets.Scripts.CarBluePrint;
 using UnityEditor;
+using UnityEditor.Rendering;
 using UnityEngine;
 
 namespace Assets.Editor
@@ -25,6 +26,7 @@ namespace Assets.Editor
         public Material MatNitro;
         public Object HUD;
         public BluePrintHero blueHero;
+        public Object CameraHud;
         [MenuItem("Engine/Car Setup")]
         static void DoIt()
         {
@@ -35,6 +37,7 @@ namespace Assets.Editor
             MatNitro= AssetDatabase.LoadAssetAtPath<Material>("Assets/Library/Media/Hud/Mat/Nitro.mat");
             HUD = AssetDatabase.LoadAssetAtPath<Object>("Assets/Library/Respwan/UI/UI HUD.prefab");
             Fire = AssetDatabase.LoadAssetAtPath<GameObject>("Assets/Library/Media/SmokeCar/Prefab/Nitro Fire.prefab");
+            CameraHud = AssetDatabase.LoadAssetAtPath<Object>("Assets/Library/Respwan/cam/Camera.prefab");
             textures = new Texture[]
             {
                 AssetDatabase.LoadAssetAtPath<Texture>("Assets/Library/Media/SmokeCar/Texture/Nitro.png"),
@@ -64,6 +67,7 @@ namespace Assets.Editor
                 Items.Fire = this.Fire;
                 Items.textures = textures;
                 Items.blueHero = blueHero;
+                Items.CameraHud = CameraHud;
             }
         }
         void Options(string[] Name)

@@ -1,7 +1,9 @@
 ﻿using Assets.Public_Transportation.Scripts.Bike;
+using Assets.PublicTransportation.Scripts.Cars;
 using Assets.PublicTransportation.Scripts.Info;
 using Assets.Scripts.Nitro;
 using System.Collections;
+using Unity.Cinemachine;
 using Unity.VisualScripting;
 using UnityEngine;
 using UnityEngine.UI;
@@ -34,6 +36,7 @@ namespace Assets.Scripts.HUD
         [Header("Position Settings")]
         public TMPro.TextMeshProUGUI PositionText;
         public TMPro.TextMeshProUGUI AddPositionText;
+        
 
         private void Start()
         {
@@ -42,7 +45,7 @@ namespace Assets.Scripts.HUD
             GetSpeed();
             _RespwanTimerObject();
             SpeedBar.fillAmount = 0f;
-
+            Destroy(GameObject.Find("CameraHud"));
             if (_Nitro != null && NitroBar != null)
                 _Nitro.NitroFull = NitroBar.fillAmount >= NitroReadyAt;
       
@@ -51,6 +54,7 @@ namespace Assets.Scripts.HUD
         {
             Speed();
             UpdateNitro();
+            TimerMove();
         }
         void Speed()
         {
@@ -149,24 +153,77 @@ namespace Assets.Scripts.HUD
                 {
                     item.SetActive(true);
                 }
-                TimerMove();
+               
             }
         }
         void TimerMove()
         {
             int Hour = int.Parse(TimeText.text.Split(':')[0]);
-            Hour -= 1;
             int Minute = int.Parse(TimeText.text.Split(':')[1]);
-            Minute -= 1;
             int Second = int.Parse(TimeText.text.Split(':')[2]);
-            Second -= 1;
-            TimeText.text = $"{Hour}:{Minute}:{Second}";
+            if (Hour == 0 && Minute == 0 && Second == 0 && Hour < 0 && Minute < 0 && Second  < 0)
+            {
+                Debug.Log("We are Failed On Race");
+                Destroy(GameObject.FindObjectOfType<CarPlayer>());
+                Destroy(GameObject.FindObjectOfType<CinemachineCamera>());
+            }
+            else
+            {
+                if (Second < 0)
+                {
+                    Minute -= 1;
+                    Second = 60;
+                }
+                else
+                {
+                    if (Minute <  0)
+                    {
+                        Hour -= 1;
+                        Minute = 60;
+                    }
+                    else
+                    {
+                        Second -= 1;
+                        
+                    }
+                }
+                TimeText.text = $"{Hour}:{Minute}:{Second}";
+            }
+        
         }
         public void TimeAdd(int Hours, int Minutes, int Seconds)
         {
-            TimeText.text = $"{Hours}:{Minutes}:{Seconds}";
-            AddTimeText.text = $"+{Hours}:{Minutes}:{Seconds}";
-            AddTimeText.color = Color.darkGreen;
+            AddTimeText.GetComponent<Animator>().Play("ADD Time");
+            if (Hours == 0)
+            {
+                TimeText.text = $"0:{Minutes}:{Seconds}";
+                AddTimeText.text = $"+0:{Minutes}:{Seconds}";
+                AddTimeText.color = Color.darkGreen;
+            }
+            else
+            {
+                if (Minutes == 0)
+                {
+                    TimeText.text = $"0:0:{Seconds}";
+                    AddTimeText.text = $"+0:0:{Seconds}";
+                    AddTimeText.color = Color.darkGreen;
+                }
+                else
+                {
+                    if (Seconds == 0)
+                    {
+                        TimeText.text = $"0:0:0";
+                        AddTimeText.text = $"+0:0:0";
+                        AddTimeText.color = Color.darkGreen;
+                    }
+                    else
+                    {
+                        TimeText.text = $"{Hours}:{Minutes}:{Seconds}";
+                        AddTimeText.text = $"+{Hours}:{Minutes}:{Seconds}";
+                        AddTimeText.color = Color.darkGreen;
+                    }
+                }
+            }
         }
         public void TimeDelete(int Hours, int Minutes, int Seconds)
         {

@@ -1,4 +1,5 @@
-﻿using System.Collections;
+﻿using Assets.Scripts.Sources;
+using System.Collections;
 using System.IO;
 using Unity.VisualScripting;
 using UnityEngine;
@@ -45,6 +46,8 @@ namespace Assets.ScadaUltimate.Scripts
         //Create Logic World
         private void Start()
         {
+            var Source = new SourceFile();
+            Files = $@"{Source.Folder}\RotationWORLD.json";
             Import();
         }
         private void Update()

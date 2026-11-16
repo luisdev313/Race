@@ -62,6 +62,7 @@ namespace Assets.Scripts.CarBluePrint
         private Color32 lastAppliedColor;
         private bool colorApplied;
         public BluePrintHero blueHero;
+        public Object CameraHud;
         private void Start()
         {
             SetPerformance();
@@ -69,9 +70,17 @@ namespace Assets.Scripts.CarBluePrint
             if (_RespwanCar)
             {
                 RespwanCar();
+                SetCameraHud();
             }
         }
-
+        void SetCameraHud()
+        {
+            var objects = CameraHud as GameObject;
+            var obj = Instantiate(objects) as GameObject;
+            obj.name = objects.name;
+            obj.transform.SetParent(spawnedCar.transform);
+            obj.transform.localPosition = objects.transform.localPosition;
+        }
         private void OnDrawGizmos()
         {
             ShowMesh();

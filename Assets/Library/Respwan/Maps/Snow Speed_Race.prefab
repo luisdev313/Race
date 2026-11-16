@@ -1,0 +1,63 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!1 &5134925145332122383
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 8268267688643830037}
+  - component: {fileID: 666526520551552517}
+  m_Layer: 0
+  m_Name: Snow Speed_Race
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &8268267688643830037
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5134925145332122383}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &666526520551552517
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5134925145332122383}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 80f4ca0058462cb40bae55a8d45e38ca, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Assets.Scripts.Race.RaceBluePrint
+  RacePicture: {fileID: 511205552, guid: fb1f4559bdc4fb64db9d422234aba107, type: 3}
+  Race:
+  - {fileID: 5774290199963713350, guid: 38e6d5e561663e04e93d8079952f5a4c, type: 3}
+  - {fileID: 4296714007779572517, guid: 3fd8eb2fa5bbedf47a6fd98f1d58ed9b, type: 3}
+  - {fileID: 2456627433878573313, guid: af59d04d4619b584ca7abb31f203b1b5, type: 3}
+  - {fileID: 76701570997143948, guid: 6226c5c50fc6e1a41955fa367ab51ceb, type: 3}
+  NameRace: Snow Speed
+  Lap: 1
+  Drivers:
+  - {fileID: 7404346721419381104, guid: edfc9a5ed6ddf1e4f87591b735b31e16, type: 3}
+  Sparse: 0
+  Cloudy: 0
+  Overcast: 0
+  Stormy: 1
+  Length: 3.5
+  Hours: 5
+  RespwanCar: []

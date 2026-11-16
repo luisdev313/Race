@@ -131,15 +131,15 @@ MonoBehaviour:
   Car: {fileID: 2489611653917207146, guid: 468beb903dcca5942a892637e62f2086, type: 3}
   ImageCar: {fileID: 1040572215, guid: ed5001203dd6dd04eb29eb2d47c0e981, type: 3}
   _RespwanCar: 1
-  TopSpeed: 28
-  Acceleration: 28
-  Braking: 28
-  Handling: 28
+  TopSpeed: 20
+  Acceleration: 7
+  Braking: 68
+  Handling: 9
   PriceCar: 1000
-  A: 1
+  A: 0
   B: 0
   C: 0
-  D: 0
+  D: 1
   PositionNitro:
   - {x: 0.5768, y: 0.95, z: -2.77}
   - {x: -0.72, y: 0.95, z: -2.77}
@@ -164,3 +164,6 @@ MonoBehaviour:
   textures:
   - {fileID: 2800000, guid: 3c1163593e2c33747979c9b6fcb4b68a, type: 3}
   - {fileID: 2800000, guid: b0876f55953045746a9b6a5e75a21c12, type: 3}
+  spawnedCar: {fileID: 0}
+  blueHero: {fileID: 4608334377947627677, guid: d81828a0ecd45f34ca5041e92ebace9f, type: 3}
+  CameraHud: {fileID: 6734443903639362566, guid: 5830e3934a76ab347ac968fe0b1624d4, type: 3}

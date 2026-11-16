@@ -16,7 +16,6 @@ namespace Assets.Editor
         public bool Overcast;
         public bool Stormy;
         public float Length;
-        [Range(1, 24)]
         public int Hours;
         [MenuItem("Engine/Race Blue Print")]
         static void DoIt()
@@ -27,7 +26,17 @@ namespace Assets.Editor
         {
             string[] Name = new string[]
             {
-                "RacePicture","Race","NameRace","Lap","Drivers","Sparse","Cloudy","Overcast","Stromy","Length","Hours"
+                 "RacePicture",
+                 "Race",
+                 "NameRace",
+                 "Lap",
+                 "Drivers",
+                    "Sparse",
+                    "Cloudy",
+                    "Overcast",
+                    "Stormy",
+                    "Length",
+                    "Hours"
             };
             Options(Name);
             var btn = GUILayout.Button("Create Blue Print");
@@ -51,10 +60,12 @@ namespace Assets.Editor
         }
         void Options(string[] Options)
         {
-            foreach (var Item in Options)
+            int a;
+            int b = Options.Length;
+            for(a= 0; a < b; a++)
             {
                 SerializedObject @object = new SerializedObject(this);
-                SerializedProperty property = @object.FindProperty(Item);
+                SerializedProperty property = @object.FindProperty(Options[a]);
                 EditorGUILayout.PropertyField(property);
                 @object.ApplyModifiedProperties();
             }
